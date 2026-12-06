@@ -433,8 +433,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ─── Navbar Scroll (Throttled with requestAnimationFrame) ───
+    // ─── Navbar Scroll & Progress Bar (Throttled with requestAnimationFrame) ───
     const navbar = document.getElementById('navbar');
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
     let scrollTicking = false;
 
     window.addEventListener('scroll', () => {
@@ -444,6 +445,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     navbar.classList.add('scrolled');
                 } else {
                     navbar.classList.remove('scrolled');
+                }
+                if (scrollProgressBar) {
+                    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+                    scrollProgressBar.style.transform = `scaleX(${progress})`;
                 }
                 scrollTicking = false;
             });

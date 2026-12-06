@@ -3590,3 +3590,322 @@ section.is-animating .section-title {
     transform: translateZ(10px) rotateX(10deg) rotateY(-10deg) scale(1.14);
     filter: drop-shadow(0 8px 16px rgba(6, 182, 212, 0.42));
 }
+
+
+/* ========================================
+   Realistic Physical Glass & Tactile UI
+   (Background effects remain untouched)
+   ======================================== */
+
+/* Top Scroll Progress Hairline */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background: var(--accent-gradient);
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: 1001;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.65);
+    will-change: transform;
+}
+
+/* Frosted Navbar Specular Hairline */
+.navbar.scrolled {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Physical Smoked-Glass Cards (Directional Studio Rim + Dual-Layer Shadow) */
+.glass-card,
+.kpi-card,
+.experience-card,
+.project-card,
+.chart-card,
+.education-card,
+.cert-card,
+.contact-card {
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.52),
+        0 20px 46px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-card:hover,
+.kpi-card:hover,
+.experience-card:hover,
+.chart-card:hover,
+.education-card:hover,
+.cert-card:hover,
+.contact-card:hover {
+    border-color: rgba(139, 92, 246, 0.45);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.58),
+        0 24px 56px rgba(139, 92, 246, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Keep JS 3D tilt transform intact on .project-card */
+.project-card:hover {
+    border-color: rgba(6, 182, 212, 0.45);
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.6),
+        0 26px 60px rgba(6, 182, 212, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Tactile Beveled Buttons + Press Physics */
+.btn-primary {
+    box-shadow:
+        0 6px 22px rgba(139, 92, 246, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.28);
+}
+
+.btn-primary:active,
+.btn-outline:active {
+    transform: translateY(1px) scale(0.98) !important;
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.btn-outline {
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Recessed Inner Wells */
+.project-metrics,
+.progress-bar-track,
+.skill-bar-track {
+    background: rgba(0, 0, 0, 0.32);
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.skill-bar-fill,
+.progress-bar-fill {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 0 12px rgba(139, 92, 246, 0.45);
+}
+
+.skill-tag-item {
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.skill-tag-item:hover {
+    box-shadow:
+        0 6px 18px rgba(139, 92, 246, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Optical Portrait Frame & Floating Badges */
+.image-frame {
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(139, 92, 246, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.32);
+}
+
+.badge-right {
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* Realistic Code Terminal Screen */
+.code-window {
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* Optical Typography & Tabular Numbers */
+.hero-name,
+.section-title,
+.project-title {
+    letter-spacing: -0.025em;
+}
+
+.kpi-number,
+.kpi-suffix,
+.skill-bar-percent,
+.metric-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Connected Experience Timeline Rail */
+.experience-dashboard {
+    position: relative;
+}
+
+.experience-dashboard::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 78px;
+    bottom: 36px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.65), rgba(6, 182, 212, 0.35), transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.experience-dashboard > * {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 640px) {
+    .experience-dashboard::before {
+        display: none;
+    }
+}
+
+
+/* ========================================
+   Perfect Mobile & Touch Responsiveness
+   ======================================== */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* Prevent CSS Grid children from forcing horizontal overflow */
+.hero-text,
+.hero-image,
+.about-text,
+.about-image,
+.skills-progress-section,
+.skills-charts-section,
+.skills-tags-section,
+.project-card,
+.contact-card {
+    min-width: 0;
+}
+
+.code-content {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.contact-card p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    /* Show 3D tech badges cleanly below portrait on mobile */
+    .hero-image {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .floating-badges-right {
+        display: flex !important;
+        position: static !important;
+        transform: none !important;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 18px;
+        width: 100%;
+    }
+
+    .floating-badges-right .badge-right {
+        position: static !important;
+        transform: none !important;
+        animation: none !important;
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    /* Keep About detail items clean horizontal rows on mobile */
+    .detail-item {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 12px 14px;
+    }
+
+    /* Hide desktop timeline rail when experience header stacks */
+    .experience-dashboard::before {
+        display: none;
+    }
+
+    .experience-summary {
+        padding: 12px 16px;
+        font-size: 0.92rem;
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+    /* Comfortable 44px mobile tap targets */
+    .project-links a,
+    .footer-socials a {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+
+    .kpi-card {
+        padding: 14px 12px;
+    }
+
+    .kpi-trend {
+        font-size: 0.72rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .kpi-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .image-frame {
+        width: 220px;
+        height: 220px;
+    }
+
+    .hero-name {
+        font-size: 2rem;
+    }
+}
+
+/* Prevent sticky hover states on touch screens */
+@media (hover: none) {
+    .glass-card:hover,
+    .kpi-card:hover,
+    .experience-card:hover,
+    .chart-card:hover,
+    .education-card:hover,
+    .cert-card:hover,
+    .contact-card:hover {
+        transform: none;
+    }
+}
